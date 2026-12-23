@@ -1,0 +1,14 @@
+#!/bin/bash
+# 波形ファイルを 1 つ送信する。専用ユーザー irlight で動く（ir-light から呼ばれる）
+set -euo pipefail
+export PATH=/usr/bin:/bin
+CODES=/usr/local/lib/ir-light/codes
+name=${1:-}
+if [[ ! $name =~ ^[a-z0-9-]+$ || ! -f $CODES/$name ]]; then
+    echo "不明なコマンド: $name" >&2; exit 2
+fi
+[ -e /dev/lirc-tx ] || { echo "/dev/lirc-tx がありません（導入後に再起動しましたか？）" >&2; exit 1; }
+exec 9< "$0"
+flock -w 5 9 || { echo "ほかの送信が終わりません" >&2; exit 1; }
+ir-ctl -d /dev/lirc-tx -c 38000 -D 33 --send="$CODES/$name"
+echo "送信しました: $name"

@@ -1,0 +1,3 @@
+# := は、あとから読まれるルールによる上書き（video グループへの変更）を防ぐ
+SUBSYSTEM=="lirc", DRIVERS=="pwm-ir-tx", GROUP:="irlight", MODE:="0660", SYMLINK+="lirc-tx"
+SUBSYSTEM=="lirc", DRIVERS=="gpio-rc-recv|gpio_ir_recv", GROUP:="irlight", MODE:="0660", SYMLINK+="lirc-rx"

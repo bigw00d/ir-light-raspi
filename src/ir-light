@@ -1,0 +1,10 @@
+#!/bin/bash
+# 使い方: ir-light コマンド名
+CODES=/usr/local/lib/ir-light/codes
+if [ $# != 1 ] || [ ! -f "$CODES/${1##*/}" ]; then
+    echo "使い方: ir-light コマンド名" >&2
+    echo "コマンド名:" >&2
+    ls "$CODES" | sed 's/^/  /' >&2
+    exit 2
+fi
+exec sudo -n -u irlight /usr/local/lib/ir-light/ir-send "$1"
